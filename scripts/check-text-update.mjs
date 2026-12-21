@@ -31,7 +31,7 @@ try{
  assert.ok((await page.locator('#daily-price').innerText()).includes(String(expected.site.daily.price)));
  const body=await page.locator('body').innerText();assert.ok(body.includes(`+¥${expected.menu.options.oomori.price}`));assert.ok(!body.includes(`+¥${before.menu.options.oomori.price}`));
  for(const item of priceTargets(published).filter(i=>i.name!==published.options.oomori.name))assert.ok(body.includes(`¥${item.price.toLocaleString('en-US')}`),item.name);
- await context.close();console.log(`${width}px：３テキスト・44価格の変換と画面反映を確認`);
+ await context.close();console.log(`${width}px：３テキスト・43価格の変換と画面反映を確認`);
  }
  const built=fs.readFileSync(path.join(root,'dist/data/menu.json'),'utf8');
  fs.writeFileSync(path.join(directory,'商品価格.txt'),'桜桃：間違い\n');result=runBuild();assert.notEqual(result.status,0);assert.match(result.stdout+result.stderr,/商品価格.txt/);assert.equal(fs.readFileSync(path.join(root,'dist/data/menu.json'),'utf8'),built);

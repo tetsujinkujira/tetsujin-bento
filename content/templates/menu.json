@@ -131,7 +131,7 @@
       "name": "紫蘇",
       "nameReading": "シソ",
       "price": 900,
-      "description": "海老＆鮭＆鯵のフライ盛り合わせ（タルタルソース添え）",
+      "description": "海老＆鯵＆あさり串のフライ盛り合わせ（タルタルソース添え）",
       "image": "M-06.jpg",
       "imageWidth": 250,
       "imageHeight": 172,
@@ -174,19 +174,6 @@
       "image": "M-09.jpg",
       "imageWidth": 250,
       "imageHeight": 173,
-      "canOomori": true
-    },
-    {
-      "id": "tsutsuji",
-      "categoryId": "standard",
-      "orderNumber": 10,
-      "name": "映山紅",
-      "nameReading": "ツツジ",
-      "price": 980,
-      "description": "鮭照焼・あさりの串カツ・揚豆腐・煮物",
-      "image": "M-10.jpg",
-      "imageWidth": 250,
-      "imageHeight": 165,
       "canOomori": true
     },
     {

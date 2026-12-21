@@ -506,9 +506,9 @@ test.describe('メニューページ動的レンダリング', () => {
     // 動的レンダリング完了を待つ
     await page.waitForSelector('#standard-content .menu-card', { timeout: 10000 });
 
-    // スタンダードメニュー: 11品（桜桃/日替わり除く）
+    // スタンダードメニュー: 10品（桜桃/日替わり除く）
     const standardCards = page.locator('#standard-content .menu-card');
-    await expect(standardCards).toHaveCount(11);
+    await expect(standardCards).toHaveCount(10);
 
     // シェフおすすめ: 5品
     const chefCards = page.locator('#chef-content .menu-card');
