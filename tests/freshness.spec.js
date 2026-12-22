@@ -9,12 +9,17 @@ test.describe('開いた画面の情報更新',()=>{
   await page.clock.install();let content=original;const urls=[];
   await page.route('**/data/live-content.json?*',route=>{urls.push(route.request().url());return route.fulfill({json:content});});
   await page.goto('/menu.html#daily');await expect(page.locator('#daily-price')).toContainText(String(original.site.daily.price));
-  await page.clock.runFor(1500);await page.evaluate(()=>window.scrollTo(0,700));const y=await page.evaluate(()=>scrollY);
+  // 移動後すぐのscrollYは途中の値になり得るため、700に落ち着いてから基準にする。
+  const scrollTop=()=>page.evaluate(()=>Math.round(scrollY));const y=700;
+  await page.clock.runFor(1500);await page.evaluate(top=>window.scrollTo({top,behavior:'instant'}),y);
+  await expect.poll(scrollTop).toBe(y);
   content=changed();await page.clock.fastForward(60000);
   await expect(page.locator('#daily-price')).toContainText('777');await expect(page.locator('#daily-schedule')).toContainText('自動更新のおかず');
   await expect(page.locator('#kanban-content')).toContainText('1,234');
   for(const element of await page.locator('[data-extra-price]').all())await expect(element).toHaveText('+¥99');
-  expect(await page.evaluate(()=>scrollY)).toBeCloseTo(y,0);expect(new Set(urls).size).toBe(urls.length);
+  // 更新直後と、遅い環境で動きが出る時間を置いた後の両方で位置が保たれていること。
+  expect(await scrollTop()).toBe(y);await page.waitForTimeout(1000);expect(await scrollTop()).toBe(y);
+  expect(new Set(urls).size).toBe(urls.length);
   await page.locator('#kanban-content .lightbox-trigger').first().click();await expect(page.locator('#lightbox')).toHaveClass(/active/);
   await page.keyboard.press('Escape');await expect(page.locator('#lightbox')).not.toHaveClass(/active/);
  });
